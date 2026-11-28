@@ -1,20 +1,22 @@
+import type { FirestoreApplication } from '../../types/application'
+
 interface ApplicationSummaryProps {
-  applicationId: string
-  applicant: string
-  agentsCompleted: number
-  totalAgents: number
+  application: FirestoreApplication
 }
 
 export default function ApplicationSummary({
-  applicationId,
-  applicant,
-  agentsCompleted,
-  totalAgents,
+  application,
 }: ApplicationSummaryProps) {
+  const currency = new Intl.NumberFormat('en-IE', {
+    style: 'currency',
+    currency: 'EUR',
+    maximumFractionDigits: 0,
+  })
+
   return (
     <div className="rounded-xl border border-al-border bg-white p-5 shadow-sm">
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 
         <div>
           <p className="text-xs font-medium uppercase tracking-wide text-al-muted">
@@ -22,7 +24,7 @@ export default function ApplicationSummary({
           </p>
 
           <p className="mt-1 font-semibold text-gray-900">
-            {applicationId}
+            {application.referenceNumber || application.id}
           </p>
         </div>
 
@@ -32,17 +34,27 @@ export default function ApplicationSummary({
           </p>
 
           <p className="mt-1 font-semibold text-gray-900">
-            {applicant}
+            {application.applicantName || 'Not provided'}
           </p>
         </div>
 
         <div>
           <p className="text-xs font-medium uppercase tracking-wide text-al-muted">
-            Agents Completed
+            Property
           </p>
 
           <p className="mt-1 font-semibold text-gray-900">
-            {agentsCompleted} / {totalAgents}
+            {application.propertyAddress}
+          </p>
+        </div>
+
+        <div>
+          <p className="text-xs font-medium uppercase tracking-wide text-al-muted">
+            Requested Loan
+          </p>
+
+          <p className="mt-1 font-semibold text-gray-900">
+            {currency.format(application.loanAmount)}
           </p>
         </div>
 

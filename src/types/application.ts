@@ -64,6 +64,7 @@ export interface FirestoreApplication {
   berRating: string
   askingPrice: number
   propertyValue: number
+  areaGrouped?: string
 
   // Financial information
   loanAmount: number

@@ -88,3 +88,21 @@ export async function getApplicationById(
 
   return mapApplication(snapshot.id, snapshot.data())
 }
+
+// Retrieve the original Firestore application data for AI assessments.
+export async function getRawApplicationById(
+  id: string
+): Promise<FirestoreApplication | undefined> {
+  const applicationRef = doc(db, 'applications', id)
+
+  const snapshot = await getDoc(applicationRef)
+
+  if (!snapshot.exists()) {
+    return undefined
+  }
+
+  return {
+    id: snapshot.id,
+    ...snapshot.data(),
+  } as FirestoreApplication
+}
