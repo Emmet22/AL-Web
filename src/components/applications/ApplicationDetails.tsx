@@ -11,17 +11,20 @@ import FinancialAssessment from '../assessment/FinancialAssessment'
 import ApplicationWorkflowActions from './ApplicationWorkflowActions'
 import ApplicationInformation from './ApplicationInformation'
 import LoanInformation from './LoanInformation'
+import AuditReportButton from './AuditReportButton'
 
 interface ApplicationDetailsProps {
   backPath: string
   backLabel: string
   showWorkflowActions?: boolean
+  showAuditExport?: boolean
 }
 
 export default function ApplicationDetails({
   backPath,
   backLabel,
   showWorkflowActions = false,
+  showAuditExport = false,
 }: ApplicationDetailsProps) {
   const { id } = useParams()
   const navigate = useNavigate()
@@ -151,7 +154,13 @@ export default function ApplicationDetails({
             </p>
           </div>
 
-          <StatusBadge status={application.status} />
+          <div className="flex flex-wrap items-center gap-3">
+            {showAuditExport && (
+              <AuditReportButton applicationId={application.id} />
+            )}
+
+            <StatusBadge status={application.status} />
+          </div>
         </div>
       </div>
 

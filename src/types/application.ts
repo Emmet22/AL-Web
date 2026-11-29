@@ -42,18 +42,14 @@ export interface Application {
 // Structure received from Firestore.
 export interface FirestoreApplication {
   id: string
-
-  // User information
   borrowerId: string
   brokerId?: string
   applicantName?: string
   referenceNumber?: string
-
-  // Application status
   status: ApplicationStatus
   firstTimeBuyer?: boolean
 
-  // Property information
+  // Property details
   county?: string
   area?: string
   propertyAddress: string
@@ -66,7 +62,7 @@ export interface FirestoreApplication {
   propertyValue: number
   areaGrouped?: string
 
-  // Financial information
+  // Financial details
   loanAmount: number
   deposit: number
   grossIncome: number
@@ -74,9 +70,23 @@ export interface FirestoreApplication {
   monthlyDebtRepayments: number
   loanTerm: number
 
-  // Additional information
-  createdAt: Timestamp
+  // Assessment results
   valuation?: number
-  decision?: string
+  aiResult?: Record<string, unknown>
+
+  // Underwriter decision
+  decision?: string | {
+    outcome?: string
+    conditions?: string | null
+  }
+  decisionBy?: string
+  decisionAt?: Timestamp
+
+  // Blockchain settlement information
+  settlement?: Record<string, unknown>
+
+  // Metadata
+  createdAt: Timestamp
+  aiDeliberatedAt?: Timestamp
   sampleData?: boolean
 }
