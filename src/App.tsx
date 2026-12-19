@@ -155,8 +155,8 @@ function App() {
             <Route
               path="/admin/users"
               element={
-                <ProtectedRoute allowedRole="broker"> {/* CHANGE WITH FIREBASE SCHEMA UPDATE !! */}
-                  <Layout role="underwriter">
+                <ProtectedRoute allowedRole="admin">
+                  <Layout role="admin">
                     <AdminUsers />
                   </Layout>
                 </ProtectedRoute>

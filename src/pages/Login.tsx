@@ -47,10 +47,21 @@ export default function Login() {
       navigate(getDashboardPath(authenticatedUser.role), {
         replace: true,
       })
-    } catch (error) {
+    } catch (error: unknown) {
       console.error('Login failed:', error)
 
-      setError('Unable to sign in. Check your email and password.')
+      const code =
+        typeof error === 'object' && error !== null && 'code' in error
+          ? (error as { code?: string }).code
+          : undefined
+
+      if (code === 'auth/user-disabled') {
+        setError(
+          'Your account has been deactivated. Please contact an administrator.',
+        )
+      } else {
+        setError('Unable to sign in. Check your email and password.')
+      }
     } finally {
       setIsSubmitting(false)
     }

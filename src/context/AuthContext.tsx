@@ -1,10 +1,3 @@
-/**
- * Context to store details
- * about the user auth
- * 
- * MODIFIED - to be in line with firebase implementation
- */
-
 import {
   createContext,
   useContext,
@@ -38,7 +31,7 @@ interface AuthProviderProps {
 }
 
 function isUserRole(role: unknown): role is UserRole {
-  return role === 'broker' || role === 'underwriter'
+  return role === 'broker' || role === 'underwriter' || role === 'admin'
 }
 
 export function AuthProvider({

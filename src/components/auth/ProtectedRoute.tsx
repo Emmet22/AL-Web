@@ -8,6 +8,13 @@ interface ProtectedRouteProps {
   children: React.ReactNode
 }
 
+function getDashboardPath(role: UserRole) {
+  if (role === 'admin') return '/admin/users'
+  return role === 'broker'
+    ? '/broker/dashboard'
+    : '/underwriter/pipeline'
+}
+
 function ProtectedRoute({
   allowedRole,
   children,
@@ -29,12 +36,7 @@ function ProtectedRoute({
   }
 
   if (user.role !== allowedRole) {
-    const dashboard =
-      user.role === 'broker'
-        ? '/broker/dashboard'
-        : '/underwriter/pipeline'
-
-    return <Navigate to={dashboard} replace />
+    return <Navigate to={getDashboardPath(user.role)} replace />
   }
 
   return children

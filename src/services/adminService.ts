@@ -5,13 +5,11 @@ import type {
   ManagedUserRole,
 } from '../types/admin'
 
-const CORE_API_URL =
+const CORE_API_URL = (
   import.meta.env.VITE_CORE_API_URL || 'http://localhost:5000'
+).replace(/\/+$/, '')
 
-/**
- * Set to false once Conor deploys GET /admin/users and PATCH /admin/users/:uid/status
- */
-const USE_MOCK_ADMIN_USERS = true
+const USE_MOCK_ADMIN_USERS = false
 
 let mockUsers: ManagedUser[] = [
   {
