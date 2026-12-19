@@ -7,7 +7,7 @@ import Footer from './Footer'
 import ThemeToggle from '../common/ThemeToggle'
 
 interface LayoutProps {
-  role: 'broker' | 'underwriter'
+  role: 'broker' | 'underwriter' | 'admin'
   children: React.ReactNode
 }
 
@@ -41,7 +41,7 @@ function Layout({ role, children }: LayoutProps) {
                 Applications
               </DesktopNavLink>
             </>
-          ) : (
+          ) : role === 'underwriter' ? (
             <>
               <DesktopNavLink to="/underwriter/dashboard">
                 Dashboard
@@ -52,6 +52,10 @@ function Layout({ role, children }: LayoutProps) {
               <DesktopNavLink to="/underwriter/stress-testing">
                 Stress Testing
               </DesktopNavLink>
+            </>
+          ) : (
+            <>
+              <DesktopNavLink to="/admin/users">Dashboard</DesktopNavLink>
             </>
           )}
         </nav>

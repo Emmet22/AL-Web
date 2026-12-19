@@ -11,6 +11,7 @@ import ThemeToggle from '../components/common/ThemeToggle'
 import type { UserRole } from '../types/auth'
 
 function getDashboardPath(role: UserRole) {
+  if (role === 'admin') return '/admin/users'
   return role === 'broker'
     ? '/broker/dashboard'
     : '/underwriter/pipeline'

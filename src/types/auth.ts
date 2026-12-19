@@ -1,4 +1,4 @@
-export type UserRole = 'broker' | 'underwriter'
+export type UserRole = 'broker' | 'underwriter' | 'admin'
 
 export interface User {
   id: string

@@ -22,6 +22,7 @@ import UnderwriterApplicationDetails from './pages/underwriter/UnderwriterApplic
 import AIDeliberation from './pages/underwriter/AIDeliberation'
 import LoanDecision from './pages/underwriter/LoanDecision'
 import MacroStressTesting from './pages/underwriter/MacroStressTesting'
+import AdminUsers from './pages/admin/AdminUsers'
 
 function App() {
   return (
@@ -145,6 +146,18 @@ function App() {
                 <ProtectedRoute allowedRole="underwriter">
                   <Layout role="underwriter">
                     <MacroStressTesting />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
+            
+            {/* Admin Users */}
+            <Route
+              path="/admin/users"
+              element={
+                <ProtectedRoute allowedRole="broker"> {/* CHANGE WITH FIREBASE SCHEMA UPDATE !! */}
+                  <Layout role="underwriter">
+                    <AdminUsers />
                   </Layout>
                 </ProtectedRoute>
               }

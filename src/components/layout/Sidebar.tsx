@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router'
 
 interface SidebarProps {
-  role: 'broker' | 'underwriter'
+  role: 'broker' | 'underwriter' | 'admin'
   isOpen: boolean
   onClose: () => void
 }
