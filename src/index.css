@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Same colour theme as AL-Mobile */
 @theme {
   --color-al-navy: #14336e;
@@ -11,4 +13,103 @@
   --color-al-success: #2e7d32;
   --color-al-success-bg: #e8f5e9;
   --color-al-error: #c62828;
+}
+
+@layer base {
+  body {
+    @apply bg-al-page text-gray-900 antialiased transition-colors duration-150;
+  }
+
+  .dark body {
+    @apply bg-slate-950 text-slate-100;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Global Dark Mode Fallbacks (outside @layer base so they override utilities)
+   -------------------------------------------------------------------------- */
+
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark .text-gray-900,
+.dark .text-gray-800 {
+  color: #f8fafc !important;
+}
+
+.dark .text-gray-700,
+.dark .text-gray-600 {
+  color: #cbd5e1 !important;
+}
+
+.dark .text-gray-500,
+.dark .text-gray-400,
+.dark .text-al-muted {
+  color: #94a3b8 !important;
+}
+
+.dark .text-al-navy {
+  color: #7dd3fc !important;
+}
+
+/* Cards, sections, white buttons & dropdowns */
+.dark .bg-white {
+  background-color: #0f172a !important;
+}
+
+.dark .bg-gray-50,
+.dark .bg-al-soft,
+.dark .bg-al-navy-light {
+  background-color: #1e293b !important;
+}
+
+.dark .bg-al-page {
+  background-color: #020617 !important;
+}
+
+.dark .hover\:bg-gray-50:hover,
+.dark .hover\:bg-al-soft:hover,
+.dark .hover\:bg-al-navy-light:hover {
+  background-color: #1e293b !important;
+}
+
+/* Borders & dividers */
+.dark .border-al-border,
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300,
+.dark .divide-gray-100 > :not(:first-child) {
+  border-color: #334155 !important;
+}
+
+/* Inputs, selects, textareas */
+.dark input:not([type='range']),
+.dark textarea,
+.dark select {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+  color-scheme: dark;
+}
+
+.dark select option {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* Fix Chrome/Edge autofill turning email/password inputs white in dark mode */
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover,
+.dark input:-webkit-autofill:focus,
+.dark input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #1e293b inset !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  caret-color: #f8fafc !important;
+  transition: background-color 5000s ease-in-out 0s;
 }

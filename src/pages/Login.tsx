@@ -7,7 +7,7 @@ import {
 import { useNavigate } from 'react-router'
 
 import { useAuth } from '../context/AuthContext'
-
+import ThemeToggle from '../components/common/ThemeToggle'
 import type { UserRole } from '../types/auth'
 
 function getDashboardPath(role: UserRole) {
@@ -18,7 +18,6 @@ function getDashboardPath(role: UserRole) {
 
 export default function Login() {
   const navigate = useNavigate()
-
   const { user, loading, login } = useAuth()
 
   const [email, setEmail] = useState('')
@@ -28,80 +27,68 @@ export default function Login() {
 
   // Redirect users who are already authenticated.
   useEffect(() => {
-    if (loading || !user) {
-      return
-    }
+    if (loading || !user) return
 
     navigate(getDashboardPath(user.role), {
       replace: true,
     })
   }, [user, loading, navigate])
 
-  async function handleSubmit(
-    event: SubmitEvent<HTMLFormElement>,
-  ) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
 
     setError('')
     setIsSubmitting(true)
 
     try {
-      const authenticatedUser = await login(
-        email,
-        password,
-      )
+      const authenticatedUser = await login(email, password)
 
-      navigate(
-        getDashboardPath(authenticatedUser.role),
-        { replace: true },
-      )
+      navigate(getDashboardPath(authenticatedUser.role), {
+        replace: true,
+      })
     } catch (error) {
       console.error('Login failed:', error)
 
-      setError(
-        'Unable to sign in. Check your email and password.',
-      )
+      setError('Unable to sign in. Check your email and password.')
     } finally {
       setIsSubmitting(false)
     }
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-al-page p-4">
-      <div className="w-full max-w-md rounded-lg border border-al-border bg-white p-8">
+    <div className="relative flex min-h-screen items-center justify-center bg-al-page p-4 text-gray-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
+      {/* Theme toggle in top-right corner */}
+      <div className="absolute right-4 top-4">
+        <ThemeToggle />
+      </div>
 
+      <div className="w-full max-w-md rounded-lg border border-al-border bg-white p-8 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
         {/* Header */}
         <div className="mb-8">
-          <div className="flex h-11 w-11 items-center justify-center rounded-md bg-gray-900">
-            <span className="text-base font-bold text-white">
-              AL
-            </span>
+          <div className="flex h-11 w-11 items-center justify-center rounded-md bg-gray-900 dark:bg-al-navy">
+            <span className="text-base font-bold text-white">AL</span>
           </div>
 
-          <p className="mt-3 text-sm font-medium text-gray-900">
+          <p className="mt-3 text-sm font-medium text-gray-900 dark:text-slate-100">
             Agentic Lender
           </p>
 
-          <h1 className="mt-6 text-xl font-semibold text-gray-900">
+          <h1 className="mt-6 text-xl font-semibold text-gray-900 dark:text-slate-100">
             Sign in
           </h1>
 
-          <p className="mt-2 text-sm text-al-muted">
+          <p className="mt-2 text-sm text-al-muted dark:text-slate-400">
             Sign in to access the AL-Web portal.
           </p>
         </div>
 
         {/* Login Form */}
-        <form
-          onSubmit={handleSubmit}
-          className="space-y-4"
-        >
-
+        <form onSubmit={handleSubmit} className="space-y-4">
           {/* Email */}
           <div>
             <label
               htmlFor="email"
-              className="mb-1 block text-sm font-medium text-gray-700"
+              className="mb-1 block text-sm font-medium text-gray-700 dark:text-slate-300"
             >
               Email
             </label>
@@ -110,13 +97,11 @@ export default function Login() {
               id="email"
               type="email"
               value={email}
-              onChange={(event) =>
-                setEmail(event.target.value)
-              }
+              onChange={(event) => setEmail(event.target.value)}
               required
               autoComplete="email"
               autoCapitalize="none"
-              className="w-full rounded-md border border-al-border px-3 py-2.5 text-sm outline-none focus:border-al-navy focus:ring-1 focus:ring-al-navy"
+              className="w-full rounded-md border border-al-border bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition-colors focus:border-al-navy focus:ring-1 focus:ring-al-navy dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-sky-400 dark:focus:ring-sky-400"
             />
           </div>
 
@@ -124,7 +109,7 @@ export default function Login() {
           <div>
             <label
               htmlFor="password"
-              className="mb-1 block text-sm font-medium text-gray-700"
+              className="mb-1 block text-sm font-medium text-gray-700 dark:text-slate-300"
             >
               Password
             </label>
@@ -133,12 +118,10 @@ export default function Login() {
               id="password"
               type="password"
               value={password}
-              onChange={(event) =>
-                setPassword(event.target.value)
-              }
+              onChange={(event) => setPassword(event.target.value)}
               required
               autoComplete="current-password"
-              className="w-full rounded-md border border-al-border px-3 py-2.5 text-sm outline-none focus:border-al-navy focus:ring-1 focus:ring-al-navy"
+              className="w-full rounded-md border border-al-border bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition-colors focus:border-al-navy focus:ring-1 focus:ring-al-navy dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-sky-400 dark:focus:ring-sky-400"
             />
           </div>
 
@@ -146,7 +129,7 @@ export default function Login() {
           {error && (
             <div
               role="alert"
-              className="rounded-md bg-red-50 p-3 text-sm text-al-error"
+              className="rounded-md bg-red-50 p-3 text-sm text-al-error dark:border dark:border-red-800/60 dark:bg-red-950/60 dark:text-red-300"
             >
               {error}
             </div>
@@ -156,13 +139,10 @@ export default function Login() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-md bg-gray-900 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-md bg-gray-900 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-al-navy dark:hover:bg-blue-800"
           >
-            {isSubmitting
-              ? 'Signing in...'
-              : 'Sign in'}
+            {isSubmitting ? 'Signing in...' : 'Sign in'}
           </button>
-
         </form>
       </div>
     </div>

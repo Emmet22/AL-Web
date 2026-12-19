@@ -6,6 +6,7 @@ import {
 } from 'react-router'
 
 import { AuthProvider } from './context/AuthContext'
+import { ThemeProvider } from './context/ThemeContext'
 import ProtectedRoute from './components/auth/ProtectedRoute'
 import Layout from './components/layout/Layout'
 
@@ -24,159 +25,140 @@ import MacroStressTesting from './pages/underwriter/MacroStressTesting'
 
 function App() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <Routes>
+    <ThemeProvider>
+      <BrowserRouter>
+        <AuthProvider>
+          <Routes>
+            {/* Login */}
+            <Route path="/login" element={<Login />} />
 
-          {/* Login */}
-          <Route
-            path="/login"
-            element={<Login />}
-          />
+            {/* Broker Dashboard */}
+            <Route
+              path="/broker/dashboard"
+              element={
+                <ProtectedRoute allowedRole="broker">
+                  <Layout role="broker">
+                    <BrokerDashboard />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
 
-          {/* Broker Dashboard */}
-          <Route
-            path="/broker/dashboard"
-            element={
-              <ProtectedRoute allowedRole="broker">
-                <Layout role="broker">
-                  <BrokerDashboard />
-                </Layout>
-              </ProtectedRoute>
-            }
-          />
+            {/* Broker Applications */}
+            <Route
+              path="/broker/applications"
+              element={
+                <ProtectedRoute allowedRole="broker">
+                  <Layout role="broker">
+                    <BrokerApplications />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
 
-          {/* Broker Applications */}
-          <Route
-            path="/broker/applications"
-            element={
-              <ProtectedRoute allowedRole="broker">
-                <Layout role="broker">
-                  <BrokerApplications />
-                </Layout>
-              </ProtectedRoute>
-            }
-          />
+            {/* Broker Application Details */}
+            <Route
+              path="/broker/applications/:id"
+              element={
+                <ProtectedRoute allowedRole="broker">
+                  <Layout role="broker">
+                    <BrokerApplicationDetails />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
 
-          {/* Broker Application Details */}
-          <Route
-            path="/broker/applications/:id"
-            element={
-              <ProtectedRoute allowedRole="broker">
-                <Layout role="broker">
-                  <BrokerApplicationDetails />
-                </Layout>
-              </ProtectedRoute>
-            }
-          />
+            {/* Underwriter Dashboard */}
+            <Route
+              path="/underwriter/dashboard"
+              element={
+                <ProtectedRoute allowedRole="underwriter">
+                  <Layout role="underwriter">
+                    <UnderwriterDashboard />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
 
-          {/* Underwriter Dashboard */}
-          <Route
-            path="/underwriter/dashboard"
-            element={
-              <ProtectedRoute allowedRole="underwriter">
-                <Layout role="underwriter">
-                  <UnderwriterDashboard />
-                </Layout>
-              </ProtectedRoute>
-            }
-          />
+            {/* Underwriter Pipeline */}
+            <Route
+              path="/underwriter/pipeline"
+              element={
+                <ProtectedRoute allowedRole="underwriter">
+                  <Layout role="underwriter">
+                    <UnderwriterPipeline />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
 
-          {/* Underwriter Pipeline */}
-          <Route
-            path="/underwriter/pipeline"
-            element={
-              <ProtectedRoute allowedRole="underwriter">
-                <Layout role="underwriter">
-                  <UnderwriterPipeline />
-                </Layout>
-              </ProtectedRoute>
-            }
-          />
+            <Route
+              path="/underwriter/applications/:id"
+              element={
+                <ProtectedRoute allowedRole="underwriter">
+                  <Layout role="underwriter">
+                    <UnderwriterApplicationDetails />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
 
-          <Route
-            path="/underwriter/applications/:id"
-            element={
-              <ProtectedRoute allowedRole="underwriter">
-                <Layout role="underwriter">
-                  <UnderwriterApplicationDetails />
-                </Layout>
-              </ProtectedRoute>
-            }
-          />
+            {/* AI Deliberation Console */}
+            <Route
+              path="/underwriter/applications/:id/ai-deliberation"
+              element={
+                <ProtectedRoute allowedRole="underwriter">
+                  <Layout role="underwriter">
+                    <AIDeliberation />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
 
-          {/* AI Deliberation Console */}
-          <Route
-            path="/underwriter/applications/:id/ai-deliberation"
-            element={
-              <ProtectedRoute allowedRole="underwriter">
-                <Layout role="underwriter">
-                  <AIDeliberation />
-                </Layout>
-              </ProtectedRoute>
-            }
-          />
+            {/* Loan Decision */}
+            <Route
+              path="/underwriter/applications/:id/decision"
+              element={
+                <ProtectedRoute allowedRole="underwriter">
+                  <Layout role="underwriter">
+                    <LoanDecision />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
 
-          {/* Loan Decision */}
-          <Route
-            path="/underwriter/applications/:id/decision"
-            element={
-              <ProtectedRoute allowedRole="underwriter">
-                <Layout role="underwriter">
-                  <LoanDecision />
-                </Layout>
-              </ProtectedRoute>
-            }
-          />
+            {/* Macro Stress Testing */}
+            <Route
+              path="/underwriter/stress-testing"
+              element={
+                <ProtectedRoute allowedRole="underwriter">
+                  <Layout role="underwriter">
+                    <MacroStressTesting />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
 
-          {/* Macro Stress Testing */}
-          <Route
-            path="/underwriter/stress-testing"
-            element={
-              <ProtectedRoute allowedRole="underwriter">
-                <Layout role="underwriter">
-                  <MacroStressTesting />
-                </Layout>
-              </ProtectedRoute>
-            }
-          />
+            <Route
+              path="/underwriter/stress-testing/:applicationId"
+              element={
+                <ProtectedRoute allowedRole="underwriter">
+                  <Layout role="underwriter">
+                    <MacroStressTesting />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
 
-          <Route
-            path="/underwriter/stress-testing/:applicationId"
-            element={
-              <ProtectedRoute allowedRole="underwriter">
-                <Layout role="underwriter">
-                  <MacroStressTesting />
-                </Layout>
-              </ProtectedRoute>
-            }
-          />
+            {/* Default */}
+            <Route path="/" element={<Navigate to="/login" replace />} />
 
-          {/* Default */}
-          <Route
-            path="/"
-            element={
-              <Navigate
-                to="/login"
-                replace
-              />
-            }
-          />
-
-          {/* Unknown routes */}
-          <Route
-            path="*"
-            element={
-              <Navigate
-                to="/login"
-                replace
-              />
-            }
-          />
-
-        </Routes>
-      </AuthProvider>
-    </BrowserRouter>
+            {/* Unknown routes */}
+            <Route path="*" element={<Navigate to="/login" replace />} />
+          </Routes>
+        </AuthProvider>
+      </BrowserRouter>
+    </ThemeProvider>
   )
 }
 
