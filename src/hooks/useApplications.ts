@@ -52,22 +52,18 @@ export function useApplications(
 
     // Brokers can only access their own applications.
     else if (role === 'broker') {
-
       applicationsQuery = query(
         applicationsRef,
-        where('brokerId', '==', uid)
+        where('broker_id', '==', uid)
       )
-
     }
 
     // Borrowers can only access their own applications.
     else {
-
       applicationsQuery = query(
         applicationsRef,
-        where('borrowerId', '==', uid)
+        where('borrower_id', '==', uid)
       )
-
     }
 
     const unsubscribe = onSnapshot(
@@ -78,13 +74,12 @@ export function useApplications(
 
         // Sort Firestore documents by creation date.
         const sortedDocuments = [...snapshot.docs].sort((a, b) => {
-
-          const dateA = a.data().createdAt?.toMillis?.() ?? 0
-
-          const dateB = b.data().createdAt?.toMillis?.() ?? 0
+          const dataA = a.data()
+          const dataB = b.data()
+          const dateA = (dataA.created_at ?? dataA.createdAt)?.toMillis?.() ?? 0
+          const dateB = (dataB.created_at ?? dataB.createdAt)?.toMillis?.() ?? 0
 
           return dateB - dateA
-
         })
 
         // Convert Firestore documents into frontend applications.

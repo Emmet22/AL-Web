@@ -95,19 +95,23 @@ async function sendCommitteeRequest(
 
     const text = await response.text()
 
-    let data: AICommitteeResponse
+   let data: AICommitteeResponse & { error?: string; message?: string; detail?: string }
 
     try {
       data = JSON.parse(text)
     } catch {
       throw new AIAPIError(
-        `AI API returned an invalid response (${response.status}).`
+        `AI API returned an invalid response (${response.status}).`,
+        response.status
       )
     }
 
     if (!response.ok) {
+      const serverMessage = data?.error || data?.message || data?.detail
       throw new AIAPIError(
-        `AI assessment failed (${response.status}).`,
+        serverMessage
+          ? `AI assessment failed (${response.status}): ${serverMessage}`
+          : `AI assessment failed (${response.status}).`,
         response.status,
         data
       )
@@ -142,7 +146,7 @@ export async function runCommitteeAssessment(
   } catch (error) {
     if (
       error instanceof AIAPIError &&
-      (error.status === 400 || error.status === 502)
+      (error.status === 400 || error.status === 500 || error.status === 502)
     ) {
       throw error
     }

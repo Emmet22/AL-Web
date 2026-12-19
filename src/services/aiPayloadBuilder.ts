@@ -5,20 +5,20 @@ export function buildAICommitteePayload(
   application: FirestoreApplication
 ): AICommitteePayload {
   const requiredFields: [string, unknown][] = [
-    ['Gross annual income', application.grossIncome],
-    ['Monthly debt repayments', application.monthlyDebtRepayments],
+    ['Gross annual income', application.gross_income],
+    ['Monthly debt repayments', application.monthly_debt_repayments],
     ['Deposit', application.deposit],
-    ['Property value', application.propertyValue],
-    ['Requested loan amount', application.loanAmount],
-    ['Loan term', application.loanTerm],
-    ['Property type', application.propertyType],
+    ['Property value', application.property_value],
+    ['Requested loan amount', application.loan_amount],
+    ['Loan term', application.loan_term],
+    ['Property type', application.property_type],
     ['County', application.county],
-    ['BER rating', application.berRating],
+    ['BER rating', application.ber_rating],
     ['Number of bedrooms', application.bedrooms],
     ['Number of bathrooms', application.bathrooms],
-    ['Floor area', application.propertySize],
-    ['Area group', application.areaGrouped],
-    ['Asking price', application.askingPrice],
+    ['Floor area', application.property_size],
+    ['Area group', application.area_grouped],
+    ['Asking price', application.asking_price],
   ]
 
   const missingFields = requiredFields
@@ -32,16 +32,16 @@ export function buildAICommitteePayload(
   }
 
   const numericFields = [
-    application.grossIncome,
-    application.monthlyDebtRepayments,
+    application.gross_income,
+    application.monthly_debt_repayments,
     application.deposit,
-    application.propertyValue,
-    application.loanAmount,
-    application.loanTerm,
+    application.property_value,
+    application.loan_amount,
+    application.loan_term,
     application.bedrooms,
     application.bathrooms,
-    application.propertySize,
-    application.askingPrice,
+    application.property_size,
+    application.asking_price,
   ]
 
   if (numericFields.some(value => !Number.isFinite(value))) {
@@ -49,23 +49,23 @@ export function buildAICommitteePayload(
   }
 
   if (
-    application.grossIncome <= 0 ||
-    application.propertyValue <= 0 ||
-    application.loanAmount <= 0 ||
-    application.loanTerm <= 0 ||
-    application.propertySize <= 0 ||
+    application.gross_income <= 0 ||
+    application.property_value <= 0 ||
+    application.loan_amount <= 0 ||
+    application.loan_term <= 0 ||
+    application.property_size <= 0 ||
     application.bedrooms! < 0 ||
     application.bathrooms! < 0 ||
     application.deposit < 0 ||
-    application.monthlyDebtRepayments < 0
+    application.monthly_debt_repayments < 0
   ) {
     throw new Error('One or more application values are outside valid ranges.')
   }
 
   // Property value and asking price must be within 2%.
   const priceDifference =
-    Math.abs(application.propertyValue - application.askingPrice) /
-    application.propertyValue
+    Math.abs(application.property_value - application.asking_price) /
+    application.property_value
 
   if (priceDifference > 0.02) {
     throw new Error(
@@ -77,9 +77,9 @@ export function buildAICommitteePayload(
   const fundingDifference =
     Math.abs(
       application.deposit +
-      application.loanAmount -
-      application.propertyValue
-    ) / application.propertyValue
+      application.loan_amount -
+      application.property_value
+    ) / application.property_value
 
   if (fundingDifference > 0.02) {
     throw new Error(
@@ -88,24 +88,24 @@ export function buildAICommitteePayload(
   }
 
   return {
-    gross_annual_income: application.grossIncome,
-    existing_monthly_debts: application.monthlyDebtRepayments,
+    gross_annual_income: application.gross_income,
+    existing_monthly_debts: application.monthly_debt_repayments,
     deposit: application.deposit,
-    property_value: application.propertyValue,
-    requested_loan_amount: application.loanAmount,
+    property_value: application.property_value,
+    requested_loan_amount: application.loan_amount,
 
     interest_rate: 4.0,
-    term_years: application.loanTerm,
-    first_time_buyer: application.firstTimeBuyer ?? false,
+    term_years: application.loan_term,
+    first_time_buyer: application.first_time_buyer ?? false,
 
-    'Property Type': application.propertyType,
+    'Property Type': application.property_type,
     County: application.county!,
-    'BER Rating': application.berRating,
+    'BER Rating': application.ber_rating,
     'Number of Bedrooms': application.bedrooms!,
     'Number of Bathrooms': application.bathrooms!,
-    'Floor Area (m2)': application.propertySize,
-    Area_grouped: application.areaGrouped!,
+    'Floor Area (m2)': application.property_size,
+    Area_grouped: application.area_grouped!,
 
-    asking_price: application.askingPrice,
+    asking_price: application.asking_price,
   }
 }

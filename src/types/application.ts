@@ -1,6 +1,6 @@
 import type { Timestamp } from 'firebase/firestore'
 
-export type Role = 'borrower' | 'broker' | 'underwriter'
+export type Role = 'borrower' | 'broker' | 'underwriter' | 'admin'
 
 export type ApplicationStatus =
   | 'Draft'
@@ -12,8 +12,7 @@ export type ApplicationStatus =
   | 'Funded'
   | 'Closed'
 
-  
-// Structure used by the frontend.
+// Structure used by the AL-Web frontend (camelCase)
 export interface Application {
   id: string
   referenceNumber?: string
@@ -39,54 +38,54 @@ export interface Application {
   monthlyDebtRepayments: number
 }
 
-// Structure received from Firestore.
+// Canonical snake_case structure stored in Firestore by al-core-ledger
 export interface FirestoreApplication {
   id: string
-  borrowerId: string
-  brokerId?: string
-  applicantName?: string
-  referenceNumber?: string
+  borrower_id: string
+  broker_id?: string
+  applicant_name?: string
+  reference_number?: string
   status: ApplicationStatus
-  firstTimeBuyer?: boolean
+  first_time_buyer?: boolean
 
   // Property details
   county?: string
   area?: string
-  propertyAddress: string
-  propertyType: string
+  property_address: string
+  property_type: string
   bedrooms?: number
   bathrooms?: number
-  propertySize: number
-  berRating: string
-  askingPrice: number
-  propertyValue: number
-  areaGrouped?: string
+  property_size: number
+  ber_rating: string
+  asking_price: number
+  property_value: number
+  area_grouped?: string
 
   // Financial details
-  loanAmount: number
+  loan_amount: number
   deposit: number
-  grossIncome: number
-  existingDebt: number
-  monthlyDebtRepayments: number
-  loanTerm: number
+  gross_income: number
+  existing_debt: number
+  monthly_debt_repayments: number
+  loan_term: number
 
   // Assessment results
   valuation?: number
-  aiResult?: Record<string, unknown>
+  ai_result?: Record<string, unknown>
 
   // Underwriter decision
   decision?: string | {
     outcome?: string
     conditions?: string | null
   }
-  decisionBy?: string
-  decisionAt?: Timestamp
+  decision_by?: string
+  decision_at?: Timestamp
 
   // Blockchain settlement information
   settlement?: Record<string, unknown>
 
   // Metadata
-  createdAt: Timestamp
-  aiDeliberatedAt?: Timestamp
-  sampleData?: boolean
+  created_at: Timestamp
+  ai_deliberated_at?: Timestamp
+  sample_data?: boolean
 }

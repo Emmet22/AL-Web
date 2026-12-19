@@ -169,10 +169,7 @@ class AuditPDF {
   private addParagraph(text: string) {
     if (!text.trim()) return
 
-    const lines = this.doc.splitTextToSize(
-      text,
-      CONTENT_WIDTH
-    )
+    const lines = this.doc.splitTextToSize(text, CONTENT_WIDTH)
 
     this.checkPageSpace(lines.length * 4.5)
 
@@ -222,7 +219,7 @@ class AuditPDF {
   }
 
   generate(application: FirestoreApplication) {
-    const aiResult = getObject(application.aiResult)
+    const aiResult = getObject(application.ai_result)
     const affordability = getObject(aiResult.affordability)
     const valuation = getObject(aiResult.valuation)
     const settlement = getObject(application.settlement)
@@ -232,43 +229,52 @@ class AuditPDF {
 
     this.addRow(
       'Application reference',
-      application.referenceNumber ?? application.id
+      application.reference_number ?? application.id
     )
 
-    this.addRow('Applicant', application.applicantName)
+    this.addRow('Applicant', application.applicant_name)
     this.addRow('Application ID', application.id)
     this.addRow('Current status', application.status)
-    this.addRow('Submitted', formatDate(application.createdAt))
+    this.addRow('Submitted', formatDate(application.created_at))
 
     // Property information
     this.addSection('1. Property Information')
 
-    this.addRow('Address', application.propertyAddress)
+    this.addRow('Address', application.property_address)
     this.addRow('County', application.county)
-    this.addRow('Property type', application.propertyType)
-    this.addRow('BER rating', application.berRating)
+    this.addRow('Property type', application.property_type)
+    this.addRow('BER rating', application.ber_rating)
     this.addRow('Bedrooms', application.bedrooms)
     this.addRow('Bathrooms', application.bathrooms)
-    this.addRow('Floor area', application.propertySize ? `${application.propertySize} m²` : undefined)
-    this.addRow('Asking price', formatCurrency(application.askingPrice))
-    this.addRow('Property value', formatCurrency(application.propertyValue))
+    this.addRow(
+      'Floor area',
+      application.property_size ? `${application.property_size} m²` : undefined
+    )
+    this.addRow('Asking price', formatCurrency(application.asking_price))
+    this.addRow('Property value', formatCurrency(application.property_value))
 
     // Financial information
     this.addSection('2. Financial Information')
 
-    this.addRow('Gross annual income', formatCurrency(application.grossIncome))
-    this.addRow('Existing debt', formatCurrency(application.existingDebt))
-    this.addRow('Monthly debt repayments', formatCurrency(application.monthlyDebtRepayments))
+    this.addRow('Gross annual income', formatCurrency(application.gross_income))
+    this.addRow('Existing debt', formatCurrency(application.existing_debt))
+    this.addRow(
+      'Monthly debt repayments',
+      formatCurrency(application.monthly_debt_repayments)
+    )
     this.addRow('Deposit', formatCurrency(application.deposit))
-    this.addRow('Requested loan', formatCurrency(application.loanAmount))
-    this.addRow('Loan term', application.loanTerm ? `${application.loanTerm} years` : undefined)
-    this.addRow('First-time buyer', application.firstTimeBuyer)
+    this.addRow('Requested loan', formatCurrency(application.loan_amount))
+    this.addRow(
+      'Loan term',
+      application.loan_term ? `${application.loan_term} years` : undefined
+    )
+    this.addRow('First-time buyer', application.first_time_buyer)
 
     // AI committee assessment
     this.addSection('3. AI Committee Assessment')
 
     this.addRow('AI recommendation', aiResult.decision)
-    this.addRow('Assessment date', formatDate(application.aiDeliberatedAt))
+    this.addRow('Assessment date', formatDate(application.ai_deliberated_at))
 
     this.doc.setFont('helvetica', 'bold')
     this.doc.setFontSize(9)
@@ -288,14 +294,29 @@ class AuditPDF {
     // Affordability
     this.addSection('4. Affordability Assessment')
 
-    this.addRow('Monthly repayment', formatCurrency(affordability.monthly_repayment))
-    this.addRow('Stressed monthly repayment', formatCurrency(affordability.stressed_monthly_repayment))
+    this.addRow(
+      'Monthly repayment',
+      formatCurrency(affordability.monthly_repayment)
+    )
+    this.addRow(
+      'Stressed monthly repayment',
+      formatCurrency(affordability.stressed_monthly_repayment)
+    )
     this.addRow('Debt-to-income ratio', formatPercentage(affordability.dti_ratio))
-    this.addRow('Stressed DTI ratio', formatPercentage(affordability.stressed_dti_ratio))
+    this.addRow(
+      'Stressed DTI ratio',
+      formatPercentage(affordability.stressed_dti_ratio)
+    )
     this.addRow('Loan-to-value ratio', formatPercentage(affordability.ltv_ratio))
     this.addRow('Loan-to-income ratio', formatNumber(affordability.lti_ratio))
-    this.addRow('Net disposable surplus', formatCurrency(affordability.net_disposable_surplus))
-    this.addRow('Stressed disposable surplus', formatCurrency(affordability.stressed_net_disposable_surplus))
+    this.addRow(
+      'Net disposable surplus',
+      formatCurrency(affordability.net_disposable_surplus)
+    )
+    this.addRow(
+      'Stressed disposable surplus',
+      formatCurrency(affordability.stressed_net_disposable_surplus)
+    )
     this.addRow('Within regulatory limits', affordability.within_regulatory_limits)
 
     this.addRow(
@@ -313,8 +334,14 @@ class AuditPDF {
 
     this.addRow('Asking price', formatCurrency(valuation.asking_price))
     this.addRow('Predicted value', formatCurrency(valuation.predicted_value))
-    this.addRow('Verified collateral value', formatCurrency(valuation.verified_collateral_value))
-    this.addRow('Percentage difference', formatPercentage(valuation.percentage_difference))
+    this.addRow(
+      'Verified collateral value',
+      formatCurrency(valuation.verified_collateral_value)
+    )
+    this.addRow(
+      'Percentage difference',
+      formatPercentage(valuation.percentage_difference)
+    )
     this.addRow('Verified LTV', formatPercentage(valuation.verified_ltv))
     this.addRow('Conservative LTV', formatPercentage(valuation.conservative_ltv))
 
@@ -352,8 +379,8 @@ class AuditPDF {
     )
 
     this.addRow('Decision conditions', decision.conditions)
-    this.addRow('Decision recorded by (UID)', application.decisionBy)
-    this.addRow('Decision timestamp', formatDate(application.decisionAt))
+    this.addRow('Decision recorded by (UID)', application.decision_by)
+    this.addRow('Decision timestamp', formatDate(application.decision_at))
 
     if (!application.decision) {
       this.addParagraph('No final underwriter decision has been recorded.')
@@ -375,12 +402,15 @@ class AuditPDF {
       this.addRow('Blockchain timestamp', formatDate(settlement.blockchainTimestamp))
       this.addRow('Network', settlement.network)
       this.addRow('Loan note contract', settlement.loanNoteContractAddress)
-      this.addRow('Audit registry contract', settlement.auditRegistryContractAddress)
+      this.addRow(
+        'Audit registry contract',
+        settlement.auditRegistryContractAddress
+      )
     }
 
     this.addFooter()
 
-    const reference = application.referenceNumber ?? application.id
+    const reference = application.reference_number ?? application.id
 
     this.doc.save(`Loan-Audit-Report-${reference}.pdf`)
   }
@@ -389,9 +419,7 @@ class AuditPDF {
 function formatNumber(value: unknown): string {
   const number = getNumber(value)
 
-  return number === undefined
-    ? 'Not available'
-    : number.toFixed(2)
+  return number === undefined ? 'Not available' : number.toFixed(2)
 }
 
 export function generateLoanAuditReport(

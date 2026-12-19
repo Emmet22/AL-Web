@@ -15,16 +15,14 @@ export default function ApplicationSummary({
 
   return (
     <div className="rounded-xl border border-al-border bg-white p-5 shadow-sm">
-
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-
         <div>
           <p className="text-xs font-medium uppercase tracking-wide text-al-muted">
             Application Reference
           </p>
 
           <p className="mt-1 font-semibold text-gray-900">
-            {application.referenceNumber || application.id}
+            {application.reference_number || application.id}
           </p>
         </div>
 
@@ -34,7 +32,7 @@ export default function ApplicationSummary({
           </p>
 
           <p className="mt-1 font-semibold text-gray-900">
-            {application.applicantName || 'Not provided'}
+            {application.applicant_name || 'Not provided'}
           </p>
         </div>
 
@@ -44,7 +42,7 @@ export default function ApplicationSummary({
           </p>
 
           <p className="mt-1 font-semibold text-gray-900">
-            {application.propertyAddress}
+            {application.property_address}
           </p>
         </div>
 
@@ -54,12 +52,10 @@ export default function ApplicationSummary({
           </p>
 
           <p className="mt-1 font-semibold text-gray-900">
-            {currency.format(application.loanAmount)}
+            {currency.format(application.loan_amount)}
           </p>
         </div>
-
       </div>
-
     </div>
   )
 }
