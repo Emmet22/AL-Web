@@ -11,17 +11,8 @@ import type {
   FirestoreApplication,
 } from '../types/application'
 
-/**
- * This file translates between the raw data on firebase to
- * a working schema required by AL-web, it handles missing fields
- * any outdated schema naming convention to ensure that the UI
- * or external service calls dont crash due to incorrect data
- */
-
-/**
- * THis function ensures that firebase data can be either snake or
- * camel case and the data will still be usable by AL-web
- */
+// Safely convert a raw Firestore document (snake_case)
+// into the canonical FirestoreApplication shape.
 function normalizeFirestoreApplication(
   id: string,
   data: DocumentData
@@ -42,29 +33,22 @@ function normalizeFirestoreApplication(
     area: data.area,
     property_address: data.property_address ?? data.propertyAddress ?? '',
     property_type: data.property_type ?? data.propertyType ?? '',
-    // ✅ Check SCHEMA.md names FIRST, fallback to old names
-    bedrooms: data.number_of_bedrooms ?? data.bedrooms ?? data.numberOfBedrooms,
-    bathrooms: data.number_of_bathrooms ?? data.bathrooms ?? data.numberOfBathrooms,
+    bedrooms: data.bedrooms,
+    bathrooms: data.bathrooms,
     property_size: Number(data.property_size ?? data.propertySize ?? 0),
     ber_rating: data.ber_rating ?? data.berRating ?? '',
     asking_price: askingPrice,
     property_value: propertyValue > 0 ? propertyValue : askingPrice,
     area_grouped: data.area_grouped ?? data.areaGrouped,
 
-    loan_amount: Number(
-      data.requested_loan_amount ?? data.loan_amount ?? data.loanAmount ?? 0
-    ),
+    loan_amount: Number(data.loan_amount ?? data.loanAmount ?? 0),
     deposit: Number(data.deposit ?? 0),
-    gross_income: Number(
-      data.gross_annual_income ?? data.gross_income ?? data.grossIncome ?? 0
-    ),
+    gross_income: Number(data.gross_income ?? data.grossIncome ?? 0),
     existing_debt: Number(data.existing_debt ?? data.existingDebt ?? 0),
     monthly_debt_repayments: Number(
-      data.existing_monthly_debts ?? data.monthly_debt_repayments ?? data.monthlyDebtRepayments ?? 0
+      data.monthly_debt_repayments ?? data.monthlyDebtRepayments ?? 0
     ),
-    loan_term: Number(
-      data.term_years ?? data.loan_term ?? data.loanTerm ?? 0
-    ),
+    loan_term: Number(data.loan_term ?? data.loanTerm ?? 0),
 
     valuation: data.valuation,
     ai_result: data.ai_result ?? data.aiResult,
@@ -75,14 +59,28 @@ function normalizeFirestoreApplication(
 
     settlement: data.settlement,
 
+    payment: data.payment
+      ? {
+          status: data.payment.status,
+          amount:
+            typeof data.payment.amount === 'number'
+              ? data.payment.amount
+              : undefined,
+          currency: data.payment.currency,
+          payment_intent_id:
+            data.payment.payment_intent_id ?? data.payment.paymentIntentId,
+          paid_at: data.payment.paid_at ?? data.payment.paidAt,
+        }
+      : undefined,
+
     created_at: data.created_at ?? data.createdAt,
     ai_deliberated_at: data.ai_deliberated_at ?? data.aiDeliberatedAt,
     sample_data: data.sample_data ?? data.sampleData,
   }
 }
 
-
-// this function converts the data into teh structure needed by AL-Web
+// Convert a Firestore document into the structure
+// used by the AL-Web interface.
 export function mapApplication(
   id: string,
   data: DocumentData
@@ -108,6 +106,7 @@ export function mapApplication(
     monthlyDebtRepayments: application.monthly_debt_repayments,
     propertyValue: application.property_value,
     mlValuation: application.valuation,
+    payment: application.payment,
   }
 }
 
@@ -125,7 +124,7 @@ export async function getApplicationById(
   return mapApplication(snapshot.id, snapshot.data())
 }
 
-// Retrieve the normalized snake_case Firestore application data to conform with AI engine.
+// Retrieve the normalized snake_case Firestore application data for AI assessments.
 export async function getRawApplicationById(
   id: string
 ): Promise<FirestoreApplication | undefined> {

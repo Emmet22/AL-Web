@@ -12,6 +12,14 @@ export type ApplicationStatus =
   | 'Funded'
   | 'Closed'
 
+export interface PaymentInfo {
+  status?: 'pending' | 'paid' | string
+  amount?: number // in cents (e.g. 4900 = €49.00)
+  currency?: string
+  payment_intent_id?: string
+  paid_at?: unknown
+}
+
 // Structure used by the AL-Web frontend (camelCase)
 export interface Application {
   id: string
@@ -36,6 +44,8 @@ export interface Application {
   propertyValue: number
   mlValuation?: number
   monthlyDebtRepayments: number
+
+  payment?: PaymentInfo
 }
 
 // Canonical snake_case structure stored in Firestore by al-core-ledger
@@ -74,15 +84,20 @@ export interface FirestoreApplication {
   ai_result?: Record<string, unknown>
 
   // Underwriter decision
-  decision?: string | {
-    outcome?: string
-    conditions?: string | null
-  }
+  decision?:
+    | string
+    | {
+        outcome?: string
+        conditions?: string | null
+      }
   decision_by?: string
   decision_at?: Timestamp
 
   // Blockchain settlement information
   settlement?: Record<string, unknown>
+
+  // Stripe payment information
+  payment?: PaymentInfo
 
   // Metadata
   created_at: Timestamp
