@@ -34,7 +34,11 @@ function UserMenu() {
           </p>
 
           <p className="text-xs text-al-muted dark:text-slate-400">
-            {user.role === 'broker' ? 'Mortgage Broker' : 'Bank Underwriter'}
+            {user.role === 'admin'
+              ? 'Administrator'
+              : user.role === 'broker'
+                ? 'Mortgage Broker'
+                : 'Bank Underwriter'}
           </p>
         </div>
 

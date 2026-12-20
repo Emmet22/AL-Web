@@ -58,3 +58,54 @@ export async function submitApplicationDecision(
 
   return data as DecisionResponse
 }
+
+export async function runAIDeliberation(
+  applicationId: string
+): Promise<Record<string, unknown>> {
+  if (!CORE_API_URL) {
+    throw new Error('Core API URL is not configured.')
+  }
+
+  const currentUser = auth.currentUser
+
+  if (!currentUser) {
+    throw new Error('You must be signed in to run AI deliberation.')
+  }
+
+  const token = await currentUser.getIdToken()
+
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 150_000)
+
+  try {
+    const response = await fetch(
+      `${CORE_API_URL}/applications/${encodeURIComponent(applicationId)}/deliberate`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        signal: controller.signal,
+      }
+    )
+
+    const data = await response.json().catch(() => ({}))
+
+    if (!response.ok) {
+      throw new Error(
+        data.error || `AI deliberation failed (${response.status}).`
+      )
+    }
+
+    return data
+  } catch (error) {
+    if (error instanceof Error && error.name === 'AbortError') {
+      throw new Error('The AI assessment timed out. Please try again.')
+    }
+
+    throw error
+  } finally {
+    clearTimeout(timeout)
+  }
+}

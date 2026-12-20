@@ -70,6 +70,8 @@ export default function LoanDecision() {
     )
   }
 
+  const canSubmitDecision = application.status === 'AI Deliberated'
+
   return (
     <div className="space-y-6">
 
@@ -134,14 +136,27 @@ export default function LoanDecision() {
       <AIRecommendation applicationId={application.id} />
 
       {/* Underwriter Decision */}
-      <DecisionForm
-        decision={decision}
-        conditions={conditions}
-        validationError={validationError}
-        onSelectDecision={selectDecision}
-        onConditionsChange={setConditions}
-        onSubmit={openConfirmation}
-      />
+      {canSubmitDecision ? (
+        <DecisionForm
+          decision={decision}
+          conditions={conditions}
+          validationError={validationError}
+          onSelectDecision={selectDecision}
+          onConditionsChange={setConditions}
+          onSubmit={openConfirmation}
+        />
+      ) : (
+        <div className="rounded-xl border border-al-border bg-white p-5 shadow-sm">
+          <h2 className="text-lg font-semibold text-gray-900">
+            Underwriter Decision
+          </h2>
+          <p className="mt-2 text-sm text-al-muted">
+            {application.status === 'Applied' || application.status === 'Draft'
+              ? 'An AI deliberation must be completed before recording an underwriter decision.'
+              : `A final decision has already been recorded for this application (current status: ${application.status}).`}
+          </p>
+        </div>
+      )}
 
       {/* Confirmation Modal */}
       {showConfirmation && decision && (

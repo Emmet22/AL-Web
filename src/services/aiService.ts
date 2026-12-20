@@ -11,13 +11,13 @@ export interface AICommitteePayload {
   term_years: number
   first_time_buyer: boolean
 
-  'Property Type': string
-  County: string
-  'BER Rating': string
-  'Number of Bedrooms': number
-  'Number of Bathrooms': number
-  'Floor Area (m2)': number
-  Area_grouped: string
+  property_type: string
+  county: string
+  ber_rating: string
+  number_of_bedrooms: number
+  number_of_bathrooms: number
+  property_size: number
+  area_grouped: string
 
   asking_price: number
 }

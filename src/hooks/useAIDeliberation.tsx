@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 
 import { getRawApplicationById } from '../services/applicationService'
-import { buildAICommitteePayload } from '../services/aiPayloadBuilder'
+import { runAIDeliberation } from '../services/api'
 import {
-  runCommitteeAssessment,
   warmAIService,
-  AIAPIError,
   type AICommitteeResponse,
 } from '../services/aiService'
 
@@ -93,7 +91,7 @@ export function useAIDeliberation(
     }
   }, [applicationId])
 
-  // Run AI committee assessment.
+  // Run AI committee assessment via AL-Core.
   const runAssessment = useCallback(async () => {
     if (!application || assessing) return
 
@@ -101,28 +99,18 @@ export function useAIDeliberation(
     setResult(null)
 
     try {
-      const payload = buildAICommitteePayload(application)
-
       setAssessing(true)
 
-      const response = await runCommitteeAssessment(payload)
+      const response = await runAIDeliberation(application.id)
 
-      setResult(response)
+      const aiResult = (response.ai_result ?? response) as AICommitteeResponse
+      setResult(aiResult)
     } catch (err) {
-      if (err instanceof AIAPIError) {
-        // Preserve structured partial responses, such as a 502 response.
-        if (err.response) {
-          setResult(err.response)
-        }
-
-        setError(err.message)
-      } else {
-        setError(
-          err instanceof Error
-            ? err.message
-            : 'Unable to run AI assessment.'
-        )
-      }
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to run AI assessment.'
+      )
     } finally {
       setAssessing(false)
     }

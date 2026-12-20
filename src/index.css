@@ -79,7 +79,9 @@
 .dark .border-gray-100,
 .dark .border-gray-200,
 .dark .border-gray-300,
-.dark .divide-gray-100 > :not(:first-child) {
+.dark .divide-y > *,
+.dark .divide-gray-100 > *,
+.dark .divide-gray-200 > * {
   border-color: #334155 !important;
 }
 

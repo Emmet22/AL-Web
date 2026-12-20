@@ -10,11 +10,17 @@ import { useAuth } from '../context/AuthContext'
 import ThemeToggle from '../components/common/ThemeToggle'
 import type { UserRole } from '../types/auth'
 
+// Returns the dashboard route for a given user role
 function getDashboardPath(role: UserRole) {
-  if (role === 'admin') return '/admin/users'
-  return role === 'broker'
-    ? '/broker/dashboard'
-    : '/underwriter/pipeline'
+  if (role === 'admin') {
+    return '/admin/users'
+  }
+
+  if (role === 'broker') {
+    return '/broker/dashboard'
+  }
+
+  return '/underwriter/pipeline'
 }
 
 export default function Login() {
@@ -36,10 +42,10 @@ export default function Login() {
   }, [user, loading, navigate])
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault()
+    event.preventDefault() // stop browser from reloading
 
     setError('')
-    setIsSubmitting(true)
+    setIsSubmitting(true) // disable button so users cant double submit
 
     try {
       const authenticatedUser = await login(email, password)
@@ -55,15 +61,17 @@ export default function Login() {
           ? (error as { code?: string }).code
           : undefined
 
+      // if admin deactivates account
       if (code === 'auth/user-disabled') {
         setError(
           'Your account has been deactivated. Please contact an administrator.',
         )
       } else {
+        // wrong credentials
         setError('Unable to sign in. Check your email and password.')
       }
     } finally {
-      setIsSubmitting(false)
+      setIsSubmitting(false) // reenable button 
     }
   }
 

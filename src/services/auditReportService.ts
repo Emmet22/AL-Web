@@ -57,6 +57,14 @@ function formatPercentage(value: unknown): string {
   return `${(number * 100).toFixed(2)}%`
 }
 
+function formatPercentValue(value: unknown): string {
+  const number = getNumber(value)
+
+  if (number === undefined) return 'Not available'
+
+  return `${number.toFixed(2)}%`
+}
+
 function formatDate(value: unknown): string {
   if (!value) return 'Not available'
 
@@ -340,7 +348,7 @@ class AuditPDF {
     )
     this.addRow(
       'Percentage difference',
-      formatPercentage(valuation.percentage_difference)
+      formatPercentValue(valuation.percentage_difference)
     )
     this.addRow('Verified LTV', formatPercentage(valuation.verified_ltv))
     this.addRow('Conservative LTV', formatPercentage(valuation.conservative_ltv))
@@ -395,16 +403,28 @@ class AuditPDF {
       )
     } else {
       this.addRow('Settlement status', settlement.status)
-      this.addRow('Token ID', settlement.tokenId)
-      this.addRow('Loan note transaction', settlement.loanNoteTxHash)
-      this.addRow('Audit transaction', settlement.auditTxHash)
-      this.addRow('Audit hash', settlement.auditHash)
-      this.addRow('Blockchain timestamp', formatDate(settlement.blockchainTimestamp))
+      this.addRow('Token ID', settlement.token_id ?? settlement.tokenId)
+      this.addRow(
+        'Loan note transaction',
+        settlement.loan_note_tx_hash ?? settlement.loanNoteTxHash
+      )
+      this.addRow(
+        'Audit transaction',
+        settlement.audit_tx_hash ?? settlement.auditTxHash
+      )
+      this.addRow('Audit hash', settlement.audit_hash ?? settlement.auditHash)
+      this.addRow(
+        'Blockchain timestamp',
+        formatDate(settlement.blockchain_timestamp ?? settlement.blockchainTimestamp)
+      )
       this.addRow('Network', settlement.network)
-      this.addRow('Loan note contract', settlement.loanNoteContractAddress)
+      this.addRow(
+        'Loan note contract',
+        settlement.loan_note_contract_address ?? settlement.loanNoteContractAddress
+      )
       this.addRow(
         'Audit registry contract',
-        settlement.auditRegistryContractAddress
+        settlement.audit_registry_contract_address ?? settlement.auditRegistryContractAddress
       )
     }
 

@@ -22,6 +22,7 @@ interface AuthContextType {
   logout: () => Promise<void>
 }
 
+// Holds auth state and actions shared across the whole app
 const AuthContext = createContext<AuthContextType | undefined>(
   undefined,
 )
@@ -30,6 +31,7 @@ interface AuthProviderProps {
   children: ReactNode
 }
 
+// Type guard: confirms the Firebase role claim is one of the 3 allowed roles
 function isUserRole(role: unknown): role is UserRole {
   return role === 'broker' || role === 'underwriter' || role === 'admin'
 }
@@ -40,6 +42,7 @@ export function AuthProvider({
   const [user, setUser] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
 
+  // Reads the role custom claim from Firebase token and builds the User object
   async function createUserFromFirebase(
     firebaseUser: import('firebase/auth').User,
   ): Promise<User> {
@@ -60,6 +63,7 @@ export function AuthProvider({
     }
   }
 
+  // Runs once on app load to keep React user state in sync with Firebase
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(
       auth,
@@ -72,14 +76,12 @@ export function AuthProvider({
 
           const authenticatedUser =
             await createUserFromFirebase(firebaseUser)
-
           setUser(authenticatedUser)
         } catch (error) {
           console.error(
             'Failed to restore authenticated user:',
             error,
           )
-
           setUser(null)
           await signOut(auth)
         } finally {
@@ -91,6 +93,7 @@ export function AuthProvider({
     return unsubscribe
   }, [])
 
+  // Signs in with Firebase Auth, validates the role claim, and updates state
   async function login(
     email: string,
     password: string,
@@ -128,6 +131,7 @@ export function AuthProvider({
   )
 }
 
+// Custom hook so any component can access auth state/functions via useAuth()
 export function useAuth() {
   const context = useContext(AuthContext)
 

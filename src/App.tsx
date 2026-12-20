@@ -24,11 +24,16 @@ import LoanDecision from './pages/underwriter/LoanDecision'
 import MacroStressTesting from './pages/underwriter/MacroStressTesting'
 import AdminUsers from './pages/admin/AdminUsers'
 
+/**
+ * This function acts as a controler for the project, it wraps the app in global 
+ * providers (e.g. theme provider for light/dark mode) and maps every URL to 
+ * the right page using ProtectedRoute.
+ */
 function App() {
   return (
-    <ThemeProvider>
-      <BrowserRouter>
-        <AuthProvider>
+    <ThemeProvider> {/* ensures light/dark mode works on every page*/}
+      <BrowserRouter> {/* turn on react router so pages change without refreshing browser*/}
+        <AuthProvider> {/* makes user/loading/logout/login available to all routes */}
           <Routes>
             {/* Login */}
             <Route path="/login" element={<Login />} />

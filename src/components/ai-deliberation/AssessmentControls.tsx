@@ -3,6 +3,8 @@ interface AssessmentControlsProps {
   assessing: boolean
   error: string | null
   onRunAssessment: () => void
+  canRun?: boolean
+  statusMessage?: string
 }
 
 export default function AssessmentControls({
@@ -10,19 +12,20 @@ export default function AssessmentControls({
   assessing,
   error,
   onRunAssessment,
+  canRun = true,
+  statusMessage,
 }: AssessmentControlsProps) {
   return (
     <section className="rounded-xl border border-al-border bg-white p-5 shadow-sm">
-
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-
         <div>
           <h2 className="text-lg font-semibold text-gray-900">
             Committee Assessment
           </h2>
 
           <p className="mt-1 text-sm text-al-muted">
-            Run the AI committee to analyse affordability, property valuation and lending risk.
+            {statusMessage ||
+              'Run the AI committee to analyse affordability, property valuation and lending risk.'}
           </p>
         </div>
 
@@ -35,7 +38,6 @@ export default function AssessmentControls({
         >
           {serviceReady ? 'AI Service Ready' : 'AI Service Connecting'}
         </span>
-
       </div>
 
       {error && (
@@ -46,14 +48,16 @@ export default function AssessmentControls({
 
       <button
         onClick={onRunAssessment}
-        disabled={assessing}
+        disabled={assessing || !canRun}
         className="mt-5 rounded-lg bg-al-navy px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-900 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {assessing
           ? 'Committee Assessing Application...'
-          : error
-            ? 'Retry Assessment'
-            : 'Run AI Assessment'}
+          : !canRun
+            ? 'Assessment Already Completed'
+            : error
+              ? 'Retry Assessment'
+              : 'Run AI Assessment'}
       </button>
 
       {assessing && (
@@ -62,7 +66,6 @@ export default function AssessmentControls({
           Please do not refresh the page.
         </p>
       )}
-
     </section>
   )
 }

@@ -62,11 +62,11 @@ export default function StressTestSummary({
           </div>
         </div>
 
-        <div className="rounded-lg border border-yellow-200 bg-yellow-50 p-4">
-          <h3 className="text-sm font-semibold text-yellow-900">
+        <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 dark:border-amber-700/70 dark:bg-amber-950/60">
+          <h3 className="text-sm font-semibold text-amber-950 dark:text-amber-200">
             Important Disclaimer
           </h3>
-          <p className="mt-1 text-sm text-yellow-800">
+          <p className="mt-1 text-sm text-amber-900 dark:text-amber-300">
             These stress test results are illustrative estimates based on
             the supplied loan and property information. They are intended
             to support underwriting analysis and should not be treated as

@@ -123,10 +123,6 @@ export default function DecisionForm({
       )}
 
       <div className="mt-6 flex flex-col-reverse gap-3 border-t border-al-border pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-al-muted">
-          Backend decision submission will be connected once the Core API
-          endpoint is available.
-        </p>
 
         <button
           type="button"

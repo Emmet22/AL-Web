@@ -44,29 +44,35 @@ function Sidebar({ role, isOpen, onClose }: SidebarProps) {
         </div>
 
         <nav className="p-4">
-          {role === 'broker' ? (
-            <div className="space-y-1">
-              <MobileNavLink to="/broker/dashboard" onClick={onClose}>
-                Dashboard
-              </MobileNavLink>
-              <MobileNavLink to="/broker/applications" onClick={onClose}>
-                Applications
-              </MobileNavLink>
-            </div>
-          ) : (
-            <div className="space-y-1">
-              <MobileNavLink to="/underwriter/dashboard" onClick={onClose}>
-                Dashboard
-              </MobileNavLink>
-              <MobileNavLink to="/underwriter/pipeline" onClick={onClose}>
-                Origination Pipeline
-              </MobileNavLink>
-              <MobileNavLink to="/underwriter/stress-testing" onClick={onClose}>
-                Stress Testing
-              </MobileNavLink>
-            </div>
-          )}
-        </nav>
+        {role === 'broker' ? (
+          <div className="space-y-1">
+            <MobileNavLink to="/broker/dashboard" onClick={onClose}>
+              Dashboard
+            </MobileNavLink>
+            <MobileNavLink to="/broker/applications" onClick={onClose}>
+              Applications
+            </MobileNavLink>
+          </div>
+        ) : role === 'admin' ? (
+          <div className="space-y-1">
+            <MobileNavLink to="/admin/users" onClick={onClose}>
+              Dashboard
+            </MobileNavLink>
+          </div>
+        ) : (
+          <div className="space-y-1">
+            <MobileNavLink to="/underwriter/dashboard" onClick={onClose}>
+              Dashboard
+            </MobileNavLink>
+            <MobileNavLink to="/underwriter/pipeline" onClick={onClose}>
+              Origination Pipeline
+            </MobileNavLink>
+            <MobileNavLink to="/underwriter/stress-testing" onClick={onClose}>
+              Stress Testing
+            </MobileNavLink>
+          </div>
+        )}
+      </nav>
       </aside>
     </>
   )

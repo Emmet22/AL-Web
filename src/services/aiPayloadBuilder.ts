@@ -48,18 +48,22 @@ export function buildAICommitteePayload(
     throw new Error('Some application fields contain invalid numeric values.')
   }
 
-  if (
-    application.gross_income <= 0 ||
-    application.property_value <= 0 ||
-    application.loan_amount <= 0 ||
-    application.loan_term <= 0 ||
-    application.property_size <= 0 ||
-    application.bedrooms! < 0 ||
-    application.bathrooms! < 0 ||
-    application.deposit < 0 ||
-    application.monthly_debt_repayments < 0
-  ) {
-    throw new Error('One or more application values are outside valid ranges.')
+  const outOfRangeFields: string[] = []
+
+  if (application.gross_income <= 0) outOfRangeFields.push(`gross_income (${application.gross_income})`)
+  if (application.property_value <= 0) outOfRangeFields.push(`property_value (${application.property_value})`)
+  if (application.loan_amount <= 0) outOfRangeFields.push(`loan_amount (${application.loan_amount})`)
+  if (application.loan_term <= 0) outOfRangeFields.push(`loan_term (${application.loan_term})`)
+  if (application.property_size <= 0) outOfRangeFields.push(`property_size (${application.property_size})`)
+  if (application.bedrooms! < 0) outOfRangeFields.push(`bedrooms (${application.bedrooms})`)
+  if (application.bathrooms! < 0) outOfRangeFields.push(`bathrooms (${application.bathrooms})`)
+  if (application.deposit < 0) outOfRangeFields.push(`deposit (${application.deposit})`)
+  if (application.monthly_debt_repayments < 0) outOfRangeFields.push(`monthly_debt_repayments (${application.monthly_debt_repayments})`)
+
+  if (outOfRangeFields.length > 0) {
+    throw new Error(
+      `Out of range application values: ${outOfRangeFields.join(', ')}.`
+    )
   }
 
   // Property value and asking price must be within 2%.
@@ -98,13 +102,13 @@ export function buildAICommitteePayload(
     term_years: application.loan_term,
     first_time_buyer: application.first_time_buyer ?? false,
 
-    'Property Type': application.property_type,
-    County: application.county!,
-    'BER Rating': application.ber_rating,
-    'Number of Bedrooms': application.bedrooms!,
-    'Number of Bathrooms': application.bathrooms!,
-    'Floor Area (m2)': application.property_size,
-    Area_grouped: application.area_grouped!,
+    property_type: application.property_type,
+    county: application.county!,
+    ber_rating: application.ber_rating,
+    number_of_bedrooms: application.bedrooms!,
+    number_of_bathrooms: application.bathrooms!,
+    property_size: application.property_size,
+    area_grouped: application.area_grouped!,
 
     asking_price: application.asking_price,
   }

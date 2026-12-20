@@ -38,7 +38,7 @@ export default function AffordabilityResults({
     ['Debt-to-Income Ratio', formatPercentage(data.dti_ratio)],
     ['Stressed DTI Ratio', formatPercentage(data.stressed_dti_ratio)],
     ['Loan-to-Value Ratio', formatPercentage(data.ltv_ratio)],
-    ['Loan-to-Income Ratio', formatPercentage(data.lti_ratio)],
+    ['Loan-to-Income Ratio', typeof data.lti_ratio === 'number' && Number.isFinite(data.lti_ratio) ? `${data.lti_ratio.toFixed(2)}x` : 'N/A'],
     ['Net Disposable Surplus', formatCurrency(data.net_disposable_surplus)],
     ['Stressed Disposable Surplus', formatCurrency(data.stressed_net_disposable_surplus)],
     [
